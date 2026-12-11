@@ -17,7 +17,8 @@ export default defineConfig({
 
     use: {
         baseURL: process.env.BASE_URL ?? 'https://eventhub.rahulshettyacademy.com',
-        headless: false,
+        // Visible browser locally; headless on CI (runners have no display).
+        headless: !!process.env.CI,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
         trace: 'on-first-retry',
