@@ -66,6 +66,13 @@ uncommented.
 To add a new page: create `pages/NewPage.ts extends BasePage`, then register it in the `PageFixtures` type
 and `test.extend(...)` block in `fixtures/baseFixture.ts`.
 
+## Subagents (`.claude/agents/`)
+
+- `pr-reviewer` — read-only reviewer. Diffs the current branch (or a named branch) against `origin/main`,
+  checks it against the POM layering rules above and the `playwright-best-practices` checklist, runs
+  `npm run typecheck`, and reports findings as Blocking / Should fix / Nits with a merge verdict. Ask for it
+  in chat ("use the pr-reviewer agent to review my branch"). It does not run the Playwright suite unless asked.
+
 ## Agent skills (`.claude/skills/`)
 
 Each skill lives in its own `.claude/skills/<name>/SKILL.md` (standard Claude Code skill layout). This repo
@@ -96,8 +103,7 @@ Notes on the three workflow skills as currently written:
   `tests/`/`pages/` as the real sources of truth.
 - `docs/test-scenarios.md` and `docs/test-strategy.md` exist (login and session/route-guard scope). The strategy redefines the
   layers for a black-box app: "Component" = one page with the backend mocked via `page.route`; "Unit" = only
-  helpers this repo owns; API tests target `https://api.eventhub.rahulshettyacademy.com/api`.
-- `generate-tests` relies on a Playwright MCP server. The project-level `.mcp.json` defines one
+  helpers this repo owns; API tests target `https://api.eventhub.rahulshett relies on a Playwright MCP server. The project-level `.mcp.json` defines one
   (`playwright`, launched via `cmd /c npx @playwright/mcp@latest`, so that entry is Windows-specific).
 - Scenario IDs (`TC-xxx`) from `docs/test-scenarios.md` are carried into generated test titles
   (e.g. `TC-200: ...` in `tests/Session.spec.ts`), which makes `-g "TC-200"` a unique filter. The older
