@@ -1,0 +1,10 @@
+{
+    "login": {
+        "email": "student@example.com",
+        "password": "secret123"
+    },
+    "invalidLogin": {
+        "invalidEmail": "invalidemail@example.com",
+        "invalidPassword": "invalidpwd123"
+    }
+}
